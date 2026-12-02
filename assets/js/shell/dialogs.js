@@ -5,10 +5,12 @@
 function openModal({ title, content, size = 'md' }) {
     const dialog = document.createElement('dialog');
     dialog.className = `modal modal--${size}`;
+    const tituloId = `modalTitulo${Date.now()}${Math.floor(Math.random() * 1000)}`;
+    dialog.setAttribute('aria-labelledby', tituloId);
     dialog.innerHTML = `
         <div class="modal__box">
             <header class="modal__header">
-                <h2>${escapeHtml(title)}</h2>
+                <h2 id="${tituloId}">${escapeHtml(title)}</h2>
                 <button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Fechar">${icon('x')}</button>
             </header>
             ${content}
@@ -21,6 +23,7 @@ function openModal({ title, content, size = 'md' }) {
 
     document.body.append(dialog);
     dialog.showModal();
+    if (typeof ajustarAcessibilidade === 'function') ajustarAcessibilidade(dialog);
     return dialog;
 }
 

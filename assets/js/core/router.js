@@ -245,6 +245,7 @@ function render() {
     }
 
     lucide.createIcons();
+    if (typeof ajustarAcessibilidade === 'function') ajustarAcessibilidade(document.getElementById('app'));
     restoreKeepState(keepState);
     if (scrollY && state.isAuthenticated) window.scrollTo(0, scrollY);
 

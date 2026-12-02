@@ -51,7 +51,7 @@ function openPrivacy() {
         <ul>
             <li><strong>Google (Firebase):</strong> o banco de dados, o login e os anexos ficam no projeto Firebase do hospital, operado pelo Google como fornecedor de infraestrutura. Região de armazenamento: ${legalDado(L.regiaoArmazenamento)}. Pode haver transferência internacional de dados, a validar.</li>
             <li><strong>BrasilAPI e ViaCEP:</strong> ao consultar um CNPJ ou um CEP no cadastro, o número digitado é enviado a esses serviços públicos para preencher o endereço.</li>
-            <li><strong>Bibliotecas externas:</strong> o navegador baixa o estilo, os ícones e a fonte da tela de servidores de terceiros (Tailwind, unpkg e Google Fonts). Esses servidores recebem dados técnicos da conexão, como o endereço IP, mas nenhum dado de paciente.</li>
+            <li><strong>Mixkit:</strong> o som de alerta das transferências é carregado do site Mixkit, que recebe dados técnicos da conexão, como o endereço IP, mas nenhum dado de paciente. Os estilos, ícones e a fonte da tela são servidos pelo próprio sistema.</li>
             <li>Os dados não são vendidos. Outros compartilhamentos só ocorrem por exigência legal ou por determinação da autoridade competente.</li>
         </ul>
 

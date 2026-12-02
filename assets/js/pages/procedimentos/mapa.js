@@ -316,7 +316,7 @@ function generateMapaPDF(targetDate = null) {
                 </div>
 
                 <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
-                    <img src="assets/img/logo_estado.png" style="height: 60px;">
+                    <img alt="Brasão do Governo do Estado" src="assets/img/logo_estado.png" style="height: 60px;">
                         <div style="text-align: center;">
                             <h2 style="margin: 0;">Hospital Geral de Palmas</h2>
                             <p style="margin: 5px 0; color: #666;">Mapa Cirúrgico - OPME</p>

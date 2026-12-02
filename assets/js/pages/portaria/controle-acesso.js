@@ -111,7 +111,7 @@ function renderPortariaPainel() {
                         <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-200 group">
                             <video id="webcam-preview" autoplay playsinline class="w-full h-full object-cover hidden"></video>
                             
-                            <img id="photo-preview" src="${state.capturedPhoto || ''}" class="w-full h-full object-cover ${state.capturedPhoto ? '' : 'hidden'}">
+                            <img id="photo-preview" alt="Prévia da foto do visitante" src="${state.capturedPhoto || ''}" class="w-full h-full object-cover ${state.capturedPhoto ? '' : 'hidden'}">
                             
                             <canvas id="webcam-canvas" class="hidden"></canvas>
                             
@@ -181,7 +181,7 @@ function renderPortariaPainel() {
                             <tr class="hover:bg-slate-50 transition-colors">
                                 <td class="py-3 px-4">
                                     <div class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-slate-100 cursor-zoom-in" onclick="togglePhotoZoom('${v.foto}', '${v.nome}')">
-                                        <img src="${fotoVisita(v.foto)}" class="w-full h-full object-cover">
+                                        <img alt="Foto de ${escapeHtml(v.nome)}" src="${fotoVisita(v.foto)}" class="w-full h-full object-cover">
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 font-bold text-slate-800">${v.nome}</td>
@@ -247,7 +247,7 @@ function renderPortariaPainel() {
                         <tr class="hover:bg-slate-50/50">
                             <td class="py-2 px-4">
                                 <div class="w-8 h-8 rounded overflow-hidden border border-slate-200 bg-slate-100 cursor-zoom-in" onclick="togglePhotoZoom('${v.foto}', '${v.nome}')">
-                                    <img src="${fotoVisita(v.foto)}" class="w-full h-full object-cover">
+                                    <img alt="Foto de ${escapeHtml(v.nome)}" src="${fotoVisita(v.foto)}" class="w-full h-full object-cover">
                                 </div>
                             </td>
                             <td class="py-2 px-4 font-bold text-slate-800">${v.nome}</td>
@@ -289,7 +289,7 @@ function renderPortariaPainel() {
                     </button>
                 </div>
                 <div class="p-4 flex items-center justify-center bg-slate-900 aspect-[4/3]">
-                    <img id="photo-zoom-img" src="" class="max-w-full max-h-full object-contain rounded-xl">
+                    <img id="photo-zoom-img" alt="Foto do visitante ampliada" src="" class="max-w-full max-h-full object-contain rounded-xl">
                 </div>
             </div>
         </div>
