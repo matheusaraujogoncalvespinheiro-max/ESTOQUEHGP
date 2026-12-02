@@ -33,7 +33,7 @@ function renderBackupTools() {
             <div class="mt-6 text-center p-6 border-2 border-dashed border-slate-200 rounded-2xl hover:border-indigo-500 transition-colors">
                 <i data-lucide="database-backup" class="w-12 h-12 text-indigo-500 mx-auto mb-4"></i>
                 <h3 class="font-bold text-slate-900 mb-2">Backup completo do banco (Firestore)</h3>
-                <p class="text-slate-500 text-sm mb-4">Baixa todas as coleções do banco, inclusive prontuário, internações, exames e auditoria. Senhas e hashes ficam de fora. Guarde o arquivo em local seguro: ele contém dados pessoais e clínicos.</p>
+                <p class="text-slate-500 text-sm mb-4">Baixa todas as coleções do banco, inclusive prontuário, internações, exames e auditoria, em arquivo criptografado com a senha que você definir. Senhas e hashes de usuários ficam de fora. Guarde o arquivo em local seguro: ele contém dados pessoais e clínicos.</p>
                 <button onclick="exportarBancoCompleto()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition-all">Exportar banco completo</button>
             </div>` : ''}
 
@@ -87,6 +87,8 @@ async function exportarBancoCompleto() {
     try {
         requirePermission('auditoria_ver');
         const database = requireDb();
+        const senha = await pedirSenhaBackup('Proteger o backup do banco com senha', true);
+        if (!senha) return;
         const colecoes = [...COLECOES_BACKUP, ...Object.keys(CAD_DEFS).filter(k => !CAD_DEFS[k].store).map(k => `cad_${k}`)];
         showMsg('Gerando backup... aguarde.');
         const dados = {};
@@ -99,10 +101,12 @@ async function exportarBancoCompleto() {
         }
         const total = Object.values(dados).reduce((n, l) => n + l.length, 0);
         const arquivo = { gerado_em: new Date().toISOString(), gerado_por: state.currentUser.username, versao_sistema: APP_INFO.versao, colecoes: dados };
-        const blob = new Blob([JSON.stringify(arquivo)], { type: 'application/json' });
+        // Dados de saúde: o arquivo sai sempre criptografado (AES-256-GCM, senha informada agora e não guardada)
+        const cifrado = { criptografado: true, versao: '3.0-AES', gerado_em: arquivo.gerado_em, gerado_por: arquivo.gerado_por, cifra: await cifrarBackup(JSON.stringify(arquivo), senha) };
+        const blob = new Blob([JSON.stringify(cifrado)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `backup-hgp-${todayISO()}.json`;
+        a.download = `backup-hgp-criptografado-${todayISO()}.json`;
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         await auditar({ entidade: 'backup', entidade_id: todayISO(), acao: 'EXPORTAR', depois: { colecoes: colecoes.length, documentos: total } });

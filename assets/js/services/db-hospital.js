@@ -451,8 +451,8 @@ async function db_ajustarVaga(vagaId, delta) {
  * Sinais Vitais, Exame Agendado na Imagenologia, Exame Pendente e Demandas de Transporte do NIR).
  * Idempotente: usa IDs determinísticos para não duplicar registros.
  */
-/** Dados de demonstração (pacientes, internações e dispensações FICTÍCIOS) só existem se alguém ligar o modo demonstração de propósito. */
-const modoDemoAtivo = () => { try { return (typeof HGP_MODO_DEMO !== 'undefined' && HGP_MODO_DEMO === true) || (typeof localStorage !== 'undefined' && localStorage.getItem('hgp_demo') === '1'); } catch (e) { return false; } };
+/** Dados de demonstração (pacientes, internações e dispensações FICTÍCIOS) só existem se alguém ligar o modo demonstração de propósito, e a chave do navegador só vale em localhost (nunca no sistema publicado). */
+const modoDemoAtivo = () => { try { return (typeof HGP_MODO_DEMO !== 'undefined' && HGP_MODO_DEMO === true) || (typeof localStorage !== 'undefined' && typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) && localStorage.getItem('hgp_demo') === '1'); } catch (e) { return false; } };
 
 async function garantirSeedAssistencia() {
     if (!modoDemoAtivo()) return;   // no sistema real nada fictício é criado

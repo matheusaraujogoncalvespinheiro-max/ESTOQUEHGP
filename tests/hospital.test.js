@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const ctx = vm.createContext({ console, HGP_MODO_DEMO: true, state: { currentUser: null }, MOCK_DATA: { AUTORIZACOES: [], LEITOS_ESTADO: {}, INTERNACOES: [] } });
+const ctx = vm.createContext({ console, crypto: globalThis.crypto, TextEncoder, TextDecoder, btoa, atob, HGP_MODO_DEMO: true, state: { currentUser: null }, MOCK_DATA: { AUTORIZACOES: [], LEITOS_ESTADO: {}, INTERNACOES: [] } });
 ['assets/js/core/utils.js', 'assets/js/core/validators.js', 'assets/js/services/portaria.js', 'assets/js/services/estrutura-hospitalar.js', 'assets/js/services/auditoria.js', 'assets/js/services/hospital.js', 'assets/js/services/alergias.js', 'assets/js/services/fila-leito.js', 'assets/js/services/anexos.js']
     .forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ctx, { filename: f }));
 const call = (code) => vm.runInContext(code, ctx);
@@ -223,11 +223,16 @@ test('conformidade legal, auditoria imutável, RBAC, guarda 20 anos (CFM 1821 / 
     assert.ok(fhir.entry.some(e => e.resource.resourceType === 'Provenance'));
 
     // 7. Backup Criptografado com Verificação SHA-256
-    const bkp = call("gerarPacoteBackupCriptografado({ criptografar: true })");
+    const bkp = await call("gerarPacoteBackupCriptografado({ criptografar: true, senha: 'senha-de-teste-123' })");
     assert.equal(bkp.criptografado, true);
-    assert.ok(bkp.ciphertext.length > 10);
-    const decifrado = call(`validarEDecifrarPacoteBackup(${JSON.stringify(bkp)})`);
+    assert.ok(bkp.cifra.ciphertext.length > 10);
+    assert.equal(bkp.mockData, undefined, 'dados não podem sair em claro');
+    assert.ok(!JSON.stringify(bkp).includes('pac_seed_01'), 'o texto claro não aparece no arquivo');
+    const decifrado = await call(`validarEDecifrarPacoteBackup(${JSON.stringify(bkp)}, 'senha-de-teste-123')`);
     assert.ok(decifrado.mockData);
+    await assert.rejects(() => call(`validarEDecifrarPacoteBackup(${JSON.stringify(bkp)}, 'senha-errada-999')`), /Senha incorreta/);
+    await assert.rejects(() => call("gerarPacoteBackupCriptografado({ criptografar: true, senha: 'curta' })"), /pelo menos 12/);
+    await assert.rejects(() => call("gerarPacoteBackupCriptografado({ criptografar: true })"), /pelo menos 12/);
 
     // 8. Renderização da Aba 9 de Conformidade Legal, Auditoria e HL7 FHIR no Prontuário
     call("state.prontuario = { pacienteId: 'pac_seed_01', paciente: MOCK_DATA.PACIENTES_SEED_MAP['pac_seed_01'], tab: 'conformidade' }");
