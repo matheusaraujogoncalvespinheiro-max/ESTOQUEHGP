@@ -15,6 +15,8 @@ function buildUserMenuItems() {
         settingsModule && { id: 'configuracoes', label: 'Configurações', icon: 'gear', run: () => navigateTo(settingsModule) },
         { id: 'atalhos', label: 'Atalhos de teclado', icon: 'keyboard', run: openShortcuts },
         { id: 'sobre', label: 'Sobre o sistema', icon: 'info', run: openAbout },
+        { id: 'privacidade', label: 'Política de Privacidade', icon: 'info', run: openPrivacy },
+        { id: 'termos', label: 'Termos de Uso', icon: 'info', run: openTerms },
         { id: 'senha', label: 'Trocar minha senha', icon: 'lock', run: openPassword, separator: true },
         { id: 'sair', label: 'Sair da conta', icon: 'logout', run: logout, danger: true }
     ].filter(Boolean);

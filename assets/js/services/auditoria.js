@@ -37,13 +37,13 @@ function calcularHashSHA256Deterministico(conteudo) {
 
 function obterIpSessao() {
     if (typeof state !== 'undefined' && state && state.clientIp) return state.clientIp;
-    return '10.42.18.104 (Rede Interna HGP / TLS 1.3)';
+    // O navegador não informa o IP e o sistema não tem servidor próprio: não se inventa um valor.
+    return 'não coletado (navegador)';
 }
 
 function obterEstacaoSessao() {
     if (typeof state !== 'undefined' && state && state.workstation) return state.workstation;
-    const role = (typeof state !== 'undefined' && state && state.currentUser && state.currentUser.role) || 'SISTEMA';
-    return `ESTACAO-HGP-${role}`;
+    return 'não identificada';
 }
 
 function garantirListaAuditoriaMemoria() {

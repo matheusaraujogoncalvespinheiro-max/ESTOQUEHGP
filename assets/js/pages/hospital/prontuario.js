@@ -1587,7 +1587,7 @@ function renderProntuarioConformidadeNormas(st, p, ativa) {
                 <tbody>${logsAuditoria.slice(0, 25).map(l => `<tr>
                     <td data-label="Data/Hora"><strong>${escapeHtml(formatDateTimeBR(l.data_hora))}</strong></td>
                     <td data-label="Usuário"><strong>${escapeHtml(l.usuario_nome || l.usuario)}</strong><br><small>${escapeHtml(getRoleLabel(l.perfil))}</small></td>
-                    <td data-label="IP / Estação"><code>${escapeHtml(l.ip_origem || '10.42.18.104')}</code><br><small>${escapeHtml(l.estacao || 'ESTACAO-HGP')}</small></td>
+                    <td data-label="IP / Estação"><code>${escapeHtml(l.ip_origem || 'não coletado')}</code><br><small>${escapeHtml(l.estacao || 'não identificada')}</small></td>
                     <td data-label="Ação"><span class="at-badge at-badge--outros">${escapeHtml(l.acao)}</span></td>
                     <td data-label="Detalhes">${escapeHtml(l.motivo || (l.depois ? JSON.stringify(l.depois) : 'Acesso auditado LGPD'))}</td>
                     <td data-label="Hash"><code style="font-size:11px">${escapeHtml((l.hash_log || '').slice(0, 16))}…</code></td>

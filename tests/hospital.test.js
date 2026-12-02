@@ -196,7 +196,8 @@ test('conformidade legal, auditoria imutável, RBAC, guarda 20 anos (CFM 1821 / 
 
     // 3. Trilha de Auditoria Imutável (Usuário, Data/Hora, IP e Hash encadeado)
     const log = await call("auditar({ entidade: 'prontuario', entidade_id: 'pac_seed_01', acao: 'CONSULTAR', motivo: 'Auditoria LGPD' })");
-    assert.ok(log.ip_origem.includes('10.42.18.104'));
+    assert.ok(!/10\.42\./.test(log.ip_origem), 'o IP não pode ser inventado');
+    assert.equal(log.ip_origem, 'não coletado (navegador)');
     assert.equal(log.hash_log.length, 64);
 
     // 4. Cadastro Único de Pacientes (bloqueia duplicidade por CPF e por CNS)
